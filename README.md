@@ -1,108 +1,161 @@
 # UPI Fraud Shield 🛡️
 
-A Machine Learning-Based UPI Fraud Detection and Monitoring System designed to identify potentially fraudulent transactions and support fraud-risk analysis.
+Welcome to the **UPI Fraud Shield** project! This is a Python-based machine learning project designed to identify potentially fraudulent UPI transactions using machine learning and Explainable AI (XAI).
 
-## 📌 Project Overview
+The project uses **Logistic Regression and LightGBM** to analyse transaction data, identify suspicious patterns, and generate fraud risk predictions. It also uses **SHAP (SHapley Additive exPlanations)** to explain the factors influencing model predictions.
 
-UPI Fraud Shield uses machine learning techniques to analyse transaction patterns and detect suspicious UPI transactions. The project combines exploratory data analysis, feature engineering, predictive modelling, model explainability, and a Streamlit-based monitoring application.
+The project includes a Streamlit dashboard that allows users to analyse transactions, view risk scores, understand model decisions, and explore fraud monitoring information.
 
-## ✨ Key Features
+# 🛠️ Setup Instructions
 
-- Exploratory Data Analysis (EDA)
-- Transaction feature engineering
-- Machine learning-based fraud detection
-- Logistic Regression and LightGBM models
-- Time-based model evaluation
-- SHAP-based model explainability
-- Streamlit application for fraud monitoring
-- Transaction monitoring and risk analysis
+Follow these steps to get the project running on your local machine.
 
-## 🛠️ Technologies Used
+### Prerequisites
 
-- **Programming:** Python
-- **Machine Learning:** Scikit-learn, LightGBM
-- **Data Analysis:** Pandas, NumPy
-- **Visualization:** Matplotlib, Seaborn
-- **Explainable AI:** SHAP
-- **Application:** Streamlit
-- **Model Storage:** Joblib
-- **Development:** Jupyter Notebook / Google Colab
+- Python 3.x installed on your system.
+- Visual Studio Code, Jupyter Notebook, or any Python-compatible IDE.
+- pip package manager.
+- Basic knowledge of Python and machine learning.
 
-## 📂 Project Structure
+### Steps
+
+1. Clone or download this repository to your local machine:
+
+   ```bash
+   git clone https://github.com/Shivakashyap16/UPI_Fraud_Shield.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd UPI_Fraud_Shield
+   ```
+
+3. Install the required Python libraries:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Run the Streamlit application:
+
+   ```bash
+   streamlit run app.py
+   ```
+
+5. Open the local URL displayed in the terminal to access the UPI Fraud Shield dashboard.
+
+**Note:** The repository includes the trained model and supporting files required by the application.
+
+# ⚙️ Project Architecture
+
+The project follows a machine learning-based fraud detection workflow:
+
+- **Data Ingestion:** Loads the UPI transaction dataset from `upi_transactions.csv`.
+- **Data Preprocessing:** Examines transaction records, prepares the data, and performs feature engineering for model training.
+- **Model Training:** Uses Logistic Regression and LightGBM to identify potentially fraudulent transaction patterns.
+- **Model Evaluation:** Evaluates model performance using a time-based evaluation approach.
+- **Fraud Prediction:** Analyses transaction information and generates a fraud risk score.
+- **Explainable AI:** Uses SHAP to identify and display the features influencing individual predictions.
+- **Dashboard & Monitoring:** Uses Streamlit to display transaction analysis, simulated fraud decisions, model explanations, and monitoring information.
+
+# 📁 Project Structure
 
 ```text
 UPI_Fraud_Shield/
 │
+├── README.md
 ├── UPI_Fraud_Detection.ipynb
 ├── upi_transactions.csv
 ├── app.py
 ├── fraud_model.joblib
 ├── monitor.csv
-├── requirements.txt
-└── README.md
+└── requirements.txt
 ```
 
-*Note: The actual repository may contain additional generated files or folders.*
+# 📈 Features
 
-## 🚀 Getting Started
+- UPI transaction data analysis.
+- Data preprocessing and feature engineering.
+- Machine learning-based fraud detection.
+- Logistic Regression and LightGBM models.
+- Time-based model evaluation.
+- Transaction risk scoring.
+- SHAP-based prediction explanations.
+- Interactive Streamlit dashboard.
+- Simulated transaction decisions: Allow, Smart Hold, and Block.
+- Fraud monitoring using historical monitoring data.
+- Feature importance visualisation.
+- Transaction-level risk analysis.
 
-### 1. Clone the Repository
+# 🧠 Machine Learning Models
 
-```bash
-git clone https://github.com/YOUR_USERNAME/UPI_Fraud_Shield.git
-cd UPI_Fraud_Shield
-```
+The project uses two machine learning algorithms:
 
-### 2. Create a Virtual Environment
+### 1. Logistic Regression
 
-```bash
-python -m venv venv
-```
+- Used as a baseline classification model.
+- Analyses relationships between transaction features and fraud labels.
+- Provides a reference for comparing model performance.
 
-Activate it:
+### 2. LightGBM
 
-**Windows:**
-```bash
-venv\Scripts\activate
-```
+- A gradient boosting framework based on decision trees.
+- Learns complex patterns in transaction data.
+- Used to identify potentially fraudulent transactions.
 
-### 3. Install Dependencies
+Both models are evaluated using a time-based evaluation approach to assess their performance on transaction data across different time periods.
 
-```bash
-pip install -r requirements.txt
-```
+# 🔍 Explainable AI – SHAP
 
-### 4. Run the Application
+The project integrates **SHAP (SHapley Additive exPlanations)** to make machine learning predictions easier to understand.
 
-```bash
-streamlit run app.py
-```
+SHAP helps explain:
 
-Open the local URL displayed in your terminal to access the application.
+- Which transaction features influence fraud predictions.
+- Which features increase the predicted fraud risk.
+- Which features decrease the predicted fraud risk.
+- How individual features contribute to a particular prediction.
 
-## 🧠 Machine Learning Approach
+The dashboard presents these explanations through visualisations, helping users understand why a transaction may be flagged as suspicious.
 
-The project explores and evaluates:
+# 📊 Sample Dataset Information
 
-- Logistic Regression
-- LightGBM
+The project uses the `upi_transactions.csv` dataset.
 
-A time-based evaluation strategy is used to assess model performance. SHAP is used to help interpret model predictions and understand feature contributions.
+| Dataset Information | Details |
+|---|---:|
+| Total Records | 113,588 |
+| Total Columns | 13 |
+| File Format | CSV |
+| Data Type | UPI Transaction Data |
 
-## 📊 Model Explainability
+The dataset is used for transaction analysis, feature engineering, machine learning model development, and fraud detection.
 
-SHAP (SHapley Additive exPlanations) helps explain how different transaction features contribute to the model's predictions.
+# 📱 Streamlit Dashboard
 
-## ⚠️ Disclaimer
+The project includes an interactive dashboard developed using Streamlit.
 
-This project is developed for educational and research purposes. Payment decisions represented by the application are a teaching simulation. Model scores should not be interpreted as calibrated fraud probabilities or used as the sole basis for real-world financial decisions.
+The dashboard provides:
 
-## 👨‍💻 Author
+- Transaction risk analysis.
+- Fraud risk score visualisation.
+- Simulated transaction decision outcomes.
+- SHAP-based explanations.
+- Feature importance visualisation.
+- Historical fraud monitoring information.
 
-**Shiva Kashyap Yellavajhala**
+The dashboard demonstrates how machine learning predictions and explainability techniques can be combined to support UPI fraud analysis.
 
-M.Tech – Computer Science and Engineering (AI & ML)
+# 🔧 Customization
+
+- Add or modify transaction records in `upi_transactions.csv` to experiment with different datasets.
+- Modify `UPI_Fraud_Detection.ipynb` to experiment with preprocessing techniques, feature engineering, and machine learning models.
+- Update model training and evaluation procedures to compare different algorithms.
+- Modify `app.py` to customise the dashboard and introduce additional visualisations.
+- Update `monitor.csv` to experiment with different monitoring scenarios.
+- Add new explainability features to improve the interpretation of model predictions.
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+**Technologies Used:** Python | Pandas | NumPy | Scikit-learn | LightGBM | SHAP | Streamlit | Joblib | Jupyter Notebook | CSV
